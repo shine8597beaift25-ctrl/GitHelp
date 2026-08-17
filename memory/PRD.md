@@ -32,10 +32,19 @@ Build "GitHelp", a beginner-friendly web app that consolidates Git learning tool
 - **Tests**: Jest + React Testing Library — `useChatbotMatch.test.js`, `CommandCard.test.jsx` (9 tests passing).
 - Verified end-to-end by testing agent: iteration 1 & 2 both 100% frontend pass.
 
+## Implemented (2026-02) — v3 batch
+- **Copy Toast (P1)**: All copy-to-clipboard actions (command cards + error fix blocks) now show a Sonner toast confirmation with the copied snippet preview. Toaster mounted in `App.js` (light theme, bottom-right).
+- **Voice Read-back / TTS (P2)**: New `useSpeechSynthesis` hook wrapping `window.speechSynthesis`. Chatbot has a header toggle ("Muted"/"Read aloud") + per-bot-message speaker icon; new bot answers auto-speak when enabled. Degrades gracefully when API is unsupported.
+- **Cheat Sheet (P2)**: New `/cheatsheet` route rendering a printable one-page reference, grouped by category. Print/Save-as-PDF button uses `window.print()`; dedicated `@media print` CSS strips nav/footer/toasts and switches to two-column A4 layout.
+- Added Cheat Sheet link in Navbar; nav & footer marked `.no-print` for clean print output.
+- 9 Jest tests still passing.
+
 ## Backlog / Remaining
 - **P1**: Persist favorites/history (would require localStorage or backend — currently out of scope per user).
-- **P2**: More commands/errors/FAQ entries; keyboard shortcuts; copy-to-clipboard toast.
+- **P2**: More commands/errors/FAQ entries; keyboard shortcuts.
 - **P2**: Repo Clone Assistant (needs live GitHub API — deferred; user said no REST calls).
+- **P2**: Voice-select language / rate control for TTS.
+- **P2**: Copy toast — quick "Undo" action.
 
 ## Next Tasks
 - Await user feedback on new features; expand datasets if requested.

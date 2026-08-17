@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Copy, Check, AlertTriangle, Terminal } from "lucide-react";
+import { toast } from "sonner";
 
 // Displays a single Git command with copy-to-clipboard (useState + useRef).
 export const CommandCard = ({ cmd }) => {
@@ -7,18 +8,22 @@ export const CommandCard = ({ cmd }) => {
   const timerRef = useRef(null);
 
   const handleCopy = async () => {
+    const value = cmd.example || cmd.command;
     try {
-      await navigator.clipboard.writeText(cmd.example || cmd.command);
+      await navigator.clipboard.writeText(value);
     } catch (e) {
-      // fallback
+      // fallback for insecure contexts / older browsers
       const ta = document.createElement("textarea");
-      ta.value = cmd.example || cmd.command;
+      ta.value = value;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
     }
     setCopied(true);
+    toast.success("Command copied", {
+      description: value.split("\n")[0],
+    });
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 1600);
   };

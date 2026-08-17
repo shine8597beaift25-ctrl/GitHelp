@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertOctagon, Wand2, Copy, Check, Lightbulb, ShieldQuestion } from "lucide-react";
+import { toast } from "sonner";
 import VoiceButton from "@/components/VoiceButton";
 import useErrorMatch from "@/hooks/useErrorMatch";
 import { GIT_ERRORS } from "@/data/gitErrors";
@@ -20,6 +21,9 @@ function FixBlock({ fix }) {
       await navigator.clipboard.writeText(text);
     } catch (e) {}
     setCopied(true);
+    toast.success("Fix copied", {
+      description: text.split("\n")[0].slice(0, 80),
+    });
     setTimeout(() => setCopied(false), 1500);
   };
   return (

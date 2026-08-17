@@ -1,11 +1,13 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { Toaster } from "sonner";
 import Navbar from "@/components/Navbar";
 import Home from "@/pages/Home";
 import CommandExplorer from "@/pages/CommandExplorer";
 import Chatbot from "@/pages/Chatbot";
 import ErrorFinder from "@/pages/ErrorFinder";
+import CheatSheet from "@/pages/CheatSheet";
 import NotFound from "@/pages/NotFound";
 import { GitBranch } from "lucide-react";
 
@@ -29,6 +31,7 @@ function AnimatedRoutes() {
         <Route path="/commands" element={<Page><CommandExplorer /></Page>} />
         <Route path="/errors" element={<Page><ErrorFinder /></Page>} />
         <Route path="/chatbot" element={<Page><Chatbot /></Page>} />
+        <Route path="/cheatsheet" element={<Page><CheatSheet /></Page>} />
         <Route path="*" element={<Page><NotFound /></Page>} />
       </Routes>
     </AnimatePresence>
@@ -41,12 +44,24 @@ function App() {
       <BrowserRouter>
         <Navbar />
         <AnimatedRoutes />
-        <footer className="footer container" data-testid="footer">
+        <footer className="footer container no-print" data-testid="footer">
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <GitBranch size={16} /> GitHelp — Git, made simpler.
           </span>
           <span>Front End Engineering-II · Local data build</span>
         </footer>
+        <Toaster
+          position="bottom-right"
+          theme="light"
+          richColors
+          closeButton
+          toastOptions={{
+            style: {
+              fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif",
+              borderRadius: "12px",
+            },
+          }}
+        />
       </BrowserRouter>
     </div>
   );

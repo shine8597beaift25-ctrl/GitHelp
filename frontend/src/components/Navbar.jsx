@@ -7,13 +7,14 @@ const links = [
   { to: "/commands", label: "Commands" },
   { to: "/errors", label: "Error Finder" },
   { to: "/chatbot", label: "Chatbot" },
+  { to: "/cheatsheet", label: "Cheat Sheet" },
 ];
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="nav" data-testid="navbar">
+    <nav className="nav no-print" data-testid="navbar">
       <div className="container nav-inner">
         <NavLink to="/" className="brand" data-testid="brand-logo" onClick={() => setOpen(false)}>
           <span className="brand-mark">

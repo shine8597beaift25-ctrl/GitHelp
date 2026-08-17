@@ -1,6 +1,8 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import ChatWindow from "@/components/ChatWindow";
 import useChatbotMatch from "@/hooks/useChatbotMatch";
+import useSpeechSynthesis from "@/hooks/useSpeechSynthesis";
 import { FAQS } from "@/data/gitData";
 
 const SUGGESTIONS = [
@@ -15,7 +17,9 @@ let msgId = 0;
 export const Chatbot = () => {
   const match = useChatbotMatch(FAQS);
   const idRef = useRef(0);
+  const { isSupported: ttsSupported, speaking, speak, cancel } = useSpeechSynthesis();
 
+  const [readAloud, setReadAloud] = useState(false);
   const [messages, setMessages] = useState([
     {
       id: ++msgId,
@@ -37,8 +41,18 @@ export const Chatbot = () => {
     setInput("");
     // rule-based match (no AI)
     const result = match(text);
-    setTimeout(() => pushMessage("bot", result.answer), 350);
+    setTimeout(() => {
+      pushMessage("bot", result.answer);
+      if (readAloud && ttsSupported) speak(result.answer);
+    }, 350);
   };
+
+  // If user turns read-aloud off, stop any in-progress speech immediately.
+  useEffect(() => {
+    if (!readAloud) cancel();
+  }, [readAloud, cancel]);
+
+  const toggleReadAloud = () => setReadAloud((v) => !v);
 
   return (
     <div className="page container" data-testid="chatbot-page">
@@ -59,6 +73,23 @@ export const Chatbot = () => {
           onSend={() => handleSend()}
           suggestions={messages.length <= 1 ? SUGGESTIONS : []}
           onSuggestion={(s) => handleSend(s)}
+          headerAction={
+            ttsSupported && (
+              <button
+                type="button"
+                onClick={toggleReadAloud}
+                className={`tts-toggle ${readAloud ? "on" : ""} ${speaking ? "speaking" : ""}`}
+                data-testid="tts-toggle"
+                aria-pressed={readAloud}
+                title={readAloud ? "Mute read-aloud" : "Read answers aloud"}
+              >
+                {readAloud ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                <span>{readAloud ? "Read aloud" : "Muted"}</span>
+              </button>
+            )
+          }
+          onSpeakMessage={(text) => speak(text)}
+          canSpeak={ttsSupported}
         />
 
         <aside className="side-panel" data-testid="chat-side-panel">

@@ -922,3 +922,189 @@ code, pre, .mono {
   .error-actions { flex-direction: row; }
   .hero-stats { gap: 22px; flex-wrap: wrap; }
 }
+
+/* ---------------- Chat message row + TTS ---------------- */
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+}
+.bubble-row.user { justify-content: flex-end; }
+.bubble-row.bot { justify-content: flex-start; }
+.bubble-row .bubble { max-width: 80%; }
+.speak-msg {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  flex-shrink: 0;
+}
+.speak-msg:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+.tts-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.tts-toggle:hover { color: var(--charcoal); border-color: var(--charcoal); }
+.tts-toggle.on {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.tts-toggle.on.speaking {
+  animation: tts-pulse 1.1s ease-in-out infinite;
+}
+@keyframes tts-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(46, 94, 140, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(46, 94, 140, 0); }
+}
+
+/* ---------------- Cheat Sheet ---------------- */
+.cheat-head .cheat-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.cheat-sheet {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 40px 44px;
+  box-shadow: var(--shadow-md);
+}
+.cheat-doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--charcoal);
+  margin-bottom: 26px;
+}
+.cheat-title {
+  font-size: 1.8rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: 0;
+}
+.cheat-title span { color: var(--orange); }
+.cheat-sub { color: var(--muted); margin: 6px 0 0; font-size: 0.95rem; }
+.cheat-brandmark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--charcoal);
+  color: #fff;
+  border-radius: 12px;
+}
+.cheat-grid {
+  columns: 2;
+  column-gap: 32px;
+}
+.cheat-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 22px;
+  display: block;
+}
+.cheat-cat {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--soft-gray);
+}
+.cheat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cheat-row {
+  padding: 6px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-bottom: 1px dotted var(--line);
+}
+.cheat-row:last-child { border-bottom: none; }
+.cheat-cmd {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--charcoal);
+  background: var(--cream);
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.cheat-desc {
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding: 2px 2px 0;
+}
+.cheat-doc-foot {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .cheat-grid { columns: 1; }
+  .cheat-sheet { padding: 28px 22px; }
+}
+
+/* ---------------- Print styles ---------------- */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; color: #000; }
+  .no-print,
+  .toast-wrap,
+  [data-sonner-toaster],
+  .cheat-head { display: none !important; }
+  .page { padding: 0 !important; min-height: auto !important; }
+  .container { max-width: 100% !important; padding: 0 !important; }
+  .cheat-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  .cheat-grid { columns: 2; column-gap: 22px; }
+  .cheat-cat { color: #000; }
+  .cheat-cmd { background: #f2efe6; color: #000; }
+  .cheat-title span { color: #000; }
+  .cheat-brandmark { background: #000; color: #fff; }
+  .cheat-row { border-bottom: 1px dotted #ccc; }
+}

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import { Bot, Send } from "lucide-react";
+import { Bot, Send, Volume2 } from "lucide-react";
 import ChatBubble from "./ChatBubble";
 import VoiceButton from "./VoiceButton";
 
@@ -11,6 +11,9 @@ export const ChatWindow = ({
   onSend,
   suggestions = [],
   onSuggestion,
+  headerAction = null,
+  onSpeakMessage,
+  canSpeak = false,
 }) => {
   const endRef = useRef(null);
 
@@ -29,17 +32,32 @@ export const ChatWindow = ({
         <span className="chat-avatar">
           <Bot size={22} />
         </span>
-        <div>
+        <div style={{ flex: 1 }}>
           <h4 style={{ margin: 0 }}>Git Assistant</h4>
           <span className="chat-status">
             <span className="live" /> Rule-based · always available
           </span>
         </div>
+        {headerAction}
       </div>
 
       <div className="chat-messages" data-testid="chat-messages">
         {messages.map((m) => (
-          <ChatBubble key={m.id} role={m.role} text={m.text} />
+          <div key={m.id} className={`bubble-row ${m.role}`}>
+            <ChatBubble role={m.role} text={m.text} />
+            {m.role === "bot" && canSpeak && onSpeakMessage && (
+              <button
+                type="button"
+                className="speak-msg"
+                onClick={() => onSpeakMessage(m.text)}
+                aria-label="Read this answer aloud"
+                data-testid={`speak-msg-${m.id}`}
+                title="Read aloud"
+              >
+                <Volume2 size={14} />
+              </button>
+            )}
+          </div>
         ))}
         <div ref={endRef} />
       </div>
