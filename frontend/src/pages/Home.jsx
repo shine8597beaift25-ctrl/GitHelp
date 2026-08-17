@@ -228,7 +228,7 @@ function TypingLines() {
     <>
       {LINES.map((l, i) => (
         <motion.div
-          key={i}
+          key={`${l.p || ""}-${l.c || ""}-${l.o || ""}-${i}`}
           className="term-line"
           initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}

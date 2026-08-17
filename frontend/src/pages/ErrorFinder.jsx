@@ -19,7 +19,9 @@ function FixBlock({ fix }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-    } catch (e) {}
+    } catch (err) {
+      console.error("Clipboard write failed:", err);
+    }
     setCopied(true);
     toast.success("Fix copied", {
       description: text.split("\n")[0].slice(0, 80),
@@ -38,7 +40,7 @@ function FixBlock({ fix }) {
       </div>
       <pre className="fix-code">
         {fix.map((line, i) => (
-          <div key={i} className={line.trim().startsWith("#") ? "fix-comment" : "fix-cmd"}>
+          <div key={`${line}-${i}`} className={line.trim().startsWith("#") ? "fix-comment" : "fix-cmd"}>
             {line}
           </div>
         ))}

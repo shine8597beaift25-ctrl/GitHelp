@@ -4,10 +4,11 @@ import React from "react";
 function renderRich(text) {
   const parts = text.split(/(`[^`]+`)/g);
   return parts.map((part, i) => {
+    const key = `${part}-${i}`;
     if (part.startsWith("`") && part.endsWith("`")) {
-      return <code key={i}>{part.slice(1, -1)}</code>;
+      return <code key={key}>{part.slice(1, -1)}</code>;
     }
-    return <span key={i}>{part}</span>;
+    return <span key={key}>{part}</span>;
   });
 }
 
